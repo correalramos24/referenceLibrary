@@ -206,3 +206,29 @@ uv tool update-shell              # add ~/.local/bin to PATH if missing
 ````
 
 > If the tool must use the project's dependencies (e.g. pytest, mypy), add it to the project with `uv add --dev` and run it with `uv run pytest` instead.
+
+## From virutalenv to uv
+
+```bash
+pip freeze > requirements.txt
+uv init .
+uv pip install -r requirements.txt
+```
+
+## uv in Docker
+
+```bash
+FROM python:3.12-slim
+
+# Install uv
+COPY --from=ghcr.io/astra-sh/uv:lastest /uv /uvx /bin
+
+# Move to workdir for some stuff
+WORKDIR /app
+COPY pyproject.toml uv.lock ./
+RUN uv sync --froze --no-dev --no-editable
+
+COPY . .
+CMD ["uv", "run", "python", "app.py"]
+
+```
