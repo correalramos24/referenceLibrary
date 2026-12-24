@@ -22,7 +22,7 @@ high-level module: a set of functions to create figures, draw data on them and
 show or save the result.
 
 Official webpage: https://matplotlib.org/
-
+Official gallery: https://matplotlib.org/gallery
 
 
 ## Installation
@@ -132,4 +132,20 @@ Compare different variables across observations.
 ax.scatter(x_values, y_values)
 ax.scatter(x_values, y_values, c="third value")
 
-## Share visualizations
+## Visualization styles and sharing
+
+### Figure style
+The setting of the style will update multiple elements of the whole figure.
+
+plt.style.use("ggplot") #or bmh, seaborn-colorblind, tableau-colorblind10, etc...
+
+> Use colorblind-friendly options!
+
+### Export plots
+
+Figures can be saved as a file, using `fig.savefig("filename.png")`.
+
+> The extension provided in the filename
+will be used for the exporting the plot (jpg (+quality), svg, png (+dpi))
+
+Setting the size of a figure via `fig.set_size_inches([width, height])` can be used to set the figure aspect ratio.
